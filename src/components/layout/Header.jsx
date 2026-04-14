@@ -1,21 +1,23 @@
 import React, { useState } from 'react';
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from 'framer-motion';
 import { Hexagon, Menu, X } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom'; // Added React Router imports
 
+// Updated to use the actual paths defined in your App.jsx routes
 const navItems = [
-  { name: 'Home', href: '#home' },
-  { name: 'About Us', href: 'about' },
-  { name: 'Services', href: '#services' },
-  { name: 'Resources', href: '#about' },
-  { name: 'Careers', href: '#about' },
+  { name: 'Home', path: '/home' },
+  { name: 'About Us', path: '/about' },
+  { name: 'Services', path: '/services' },
+  { name: 'Resources', path: '/resources' }, // Ensure you add routes for these in App.jsx if needed
+  { name: 'Careers', path: '/careers' },
 ];
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeItem, setActiveItem] = useState('Home');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
+  
   const { scrollY } = useScroll();
+  const location = useLocation(); // Gets the current active route
 
   // Detect scroll to trigger the morphing state
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -61,38 +63,41 @@ const Header = () => {
           }}
         >
           {/* Logo Section */}
-          <div className="flex items-center gap-2 cursor-pointer">
+          <Link to="/home" className="flex items-center gap-2 cursor-pointer">
             <Hexagon className="w-6 h-6 text-[#004787]" fill="currentColor" />
             <span className="text-xl font-bold tracking-tight text-black">Brand</span>
-          </div>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-6">
-            {navItems.map((item) => (
-              <div
-                key={item.name}
-                onClick={() => setActiveItem(item.name)}
-                // Adjusted padding so the underline sits nicely below the text
-                className="relative px-1 py-1.5 cursor-pointer group"
-              >
-                <span className={`relative z-10 text-base font-semibold transition-colors duration-300 ${
-                  activeItem === item.name 
-                    ? 'text-[#004787]' // Active text matches brand blue
-                    : 'text-black hover:text-gray-600'
-                }`}>
-                  {item.name}
-                </span>
+            {navItems.map((item) => {
+              const isActive = location.pathname === item.path; // Determine if item is active based on URL
 
-                {/* Framer Motion Sliding Underline */}
-                {activeItem === item.name && (
-                  <motion.div
-                    layoutId="active-underline"
-                    className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#004787] rounded-full"
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                  />
-                )}
-              </div>
-            ))}
+              return (
+                <Link
+                  key={item.name}
+                  to={item.path}
+                  className="relative px-1 py-1.5 cursor-pointer group"
+                >
+                  <span className={`relative z-10 text-base font-semibold transition-colors duration-300 ${
+                    isActive 
+                      ? 'text-[#004787]' // Active text matches brand blue
+                      : 'text-black hover:text-gray-600'
+                  }`}>
+                    {item.name}
+                  </span>
+
+                  {/* Framer Motion Sliding Underline */}
+                  {isActive && (
+                    <motion.div
+                      layoutId="active-underline"
+                      className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#004787] rounded-full"
+                      transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                    />
+                  )}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* CTA & Mobile Toggle */}
@@ -100,8 +105,7 @@ const Header = () => {
             <motion.button
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              // Changed from rounded-full to rounded-lg for reduced corner rounding
-              className="hidden md:block px-6 py-2 text-sm font-bold text-white bg-[#004787] rounded-full shadow-md hover:bg-blue-900 transition-all"
+              className="hidden md:block px-6 py-2 text-sm font-bold text-white bg-[#004787] rounded-lg shadow-md hover:bg-blue-900 transition-all"
             >
               Contact Us
             </motion.button>
@@ -127,28 +131,28 @@ const Header = () => {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="fixed top-20 left-1/2 -translate-x-1/2 w-[90%] bg-white/95 backdrop-blur-xl border border-gray-200 rounded-2xl shadow-2xl z-40 p-6 md:hidden"
+            className="fixed top-20 left-1/2 -translate-x-1/2 w-[90%] bg-white/95 backdrop-blur-xl border border-gray-200 rounded-2xl shadow-2xl z-40 p-6 md:hidden pointer-events-auto"
           >
             <div className="flex flex-col gap-2">
-              {navItems.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  onClick={() => {
-                    setActiveItem(item.name);
-                    setIsMobileMenuOpen(false);
-                  }}
-                  className={`text-lg font-medium p-3 rounded-lg transition-all ${
-                    activeItem === item.name
-                      ? 'bg-blue-50 text-[#004787]' // Soft blue background for active mobile item
-                      : 'text-black hover:bg-gray-100'
-                  }`}
-                >
-                  {item.name}
-                </a>
-              ))}
+              {navItems.map((item) => {
+                const isActive = location.pathname === item.path;
+                
+                return (
+                  <Link
+                    key={item.name}
+                    to={item.path}
+                    onClick={() => setIsMobileMenuOpen(false)} // Close menu on click
+                    className={`text-lg font-medium p-3 rounded-lg transition-all ${
+                      isActive
+                        ? 'bg-blue-50 text-[#004787]' // Soft blue background for active mobile item
+                        : 'text-black hover:bg-gray-100'
+                    }`}
+                  >
+                    {item.name}
+                  </Link>
+                );
+              })}
               <hr className="border-gray-200 my-4" />
-              {/* Reduced rounding on mobile button as well */}
               <button className="w-full py-3.5 text-base font-bold text-white bg-[#004787] rounded-lg shadow-md hover:bg-blue-900 transition-colors">
                 Contact Us
               </button>

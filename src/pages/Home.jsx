@@ -1,11 +1,18 @@
 import HeroCarousel from "../components/Home/HeroCarousel"
-import PhilosophySection from "../components/Home/PhilosophySection"
-
+import About from "../components/Home/About"
+import Testimonials from "../components/Home/Testimonials"
+import Statistics from "../components/Home/Statistics"
+import ServiceShowcase from "../components/Service/ServiceShowCase"
+import Contacts from "../components/Home/Contacts"
 function Home() {
   return (
     <>
     <HeroCarousel/>
-    <PhilosophySection/>
+    <About/>
+    <Statistics/>
+    <ServiceShowcase/>
+    <Testimonials/>
+    <Contacts/>
     </>
   )
 }

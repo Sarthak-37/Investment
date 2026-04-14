@@ -1,226 +1,164 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-
-// Using the requested color #004787 as the primary accent
-const primaryBlue = "#004787";
+import React, { useState, useEffect } from 'react';
 
 const slides = [
   {
-    id: 1,
-    label: "Innovation Leader",
-    title: "Revolutionize Your Digital Presence",
-    description: "We engineering world-class digital platforms that combine cutting-edge technology with immersive user experiences to define the future of your industry.",
-    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2560&auto=format&fit=crop", // Tech/Engineering vibe
-    ctaPrimary: "Explore Solutions",
-    ctaSecondary: "View Case Studies"
+    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1200", // Swapped to high-quality placeholders
+    title: "Global Strategy",
+    subtitle: "Metropolitan Core Holdings",
+    mainTitle: (
+      <>
+        The Architecture of <br />
+        <span className="italic font-light text-gray-500">Enduring Wealth.</span>
+      </>
+    ),
+    description: "Bespoke financial stewardship engineered for multi-generational performance and absolute structural integrity."
   },
   {
-    id: 2,
-    label: "Future Proof Tech",
-    title: "Scalable Architecture for Global Enterprise",
-    description: "Build on a foundation designed for growth. Our cloud-native solutions ensure peak performance, unparalleled security, and seamless scalability.",
-    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2560&auto=format&fit=crop", // Space/Data vibe
-    ctaPrimary: "Platform Overview",
-    ctaSecondary: "Request Demo"
+    image: "https://images.unsplash.com/photo-1578509376662-81c002778007?auto=format&fit=crop&q=80&w=1200",
+    title: "Heritage Preservation",
+    subtitle: "Legacy Asset Architecture",
+    mainTitle: (
+      <>
+        Preserving the Legacy of <br />
+        <span className="italic font-light text-gray-500">Generations.</span>
+      </>
+    ),
+    description: "Strategic heritage management designed to protect and propagate your family's global influence."
   },
   {
-    id: 3,
-    label: "Design Driven",
-    title: "Immersive Experiences That Convert",
-    description: "Move beyond standard UI. We craft deeply engaging, motion-rich interfaces that captivate users and drive measurable business results.",
-    image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2560&auto=format&fit=crop", // Sleek Retro Tech vibe
-    ctaPrimary: "Our Process",
-    ctaSecondary: "Contact Sales"
+    image: "https://images.unsplash.com/photo-1554469295-88e2c6509f6e?auto=format&fit=crop&q=80&w=1200",
+    title: "Future Growth",
+    subtitle: "Institutional Structural Integrity",
+    mainTitle: (
+      <>
+        Engineering the Future of <br />
+        <span className="italic font-light text-gray-500">Institutional Capital.</span>
+      </>
+    ),
+    description: "Data-driven institutional rigor meeting visionary investment advisory for the modern era."
   }
 ];
 
-// Framer Motion Variants for staggered text animation
-const textContainerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15, // Delay between children animations
-      delayChildren: 0.3,   // Waiting for image transition to settle slightly
-    },
-  },
-};
-
-const textItemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { 
-    opacity: 1, 
-    y: 0, 
-    transition: { type: "spring", stiffness: 100, damping: 20 } 
-  },
-};
-
 const HeroCarousel = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  // state to determine direction of slide for specific animations if needed
-  const [direction, setDirection] = useState(0); 
+  const [currentSlide, setCurrentSlide] = useState(0);
 
-  const nextSlide = useCallback(() => {
-    setDirection(1);
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % slides.length);
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 4000); 
+    return () => clearInterval(timer);
   }, []);
 
-  const prevSlide = () => {
-    setDirection(-1);
-    setCurrentIndex((prevIndex) => (prevIndex - 1 + slides.length) % slides.length);
-  };
-
-  // Autoplay functionality
-  useEffect(() => {
-    const timer = setInterval(nextSlide, 8000); // 8 seconds per slide
-    return () => clearInterval(timer);
-  }, [nextSlide]);
-
-  const currentSlide = slides[currentIndex];
-
   return (
-    // Height set to 90vh to leave room for the header without requiring scroll immediately
-    <section className="relative w-full h-[90vh] overflow-hidden bg-black text-white">
-      
-      {/* 1. Image Layer with Cross-fade Animation */}
-      <div className="absolute inset-0 z-0">
-        <AnimatePresence initial={false} mode="popLayout">
-          <motion.img
-            key={currentSlide.id}
-            src={currentSlide.image}
-            alt={currentSlide.title}
-            className="absolute inset-0 w-full h-full object-cover"
-            initial={{ opacity: 0, scale: 1.1 }}
-            animate={{ opacity: 0.6, scale: 1 }} // Opacity < 1 for text readability over image
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }} // Premium custom ease
-          />
-        </AnimatePresence>
+    <section className="relative pt-32 pb-32 overflow-hidden px-8 bg-[#F7F9FC]">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
         
-        {/* Subtle vignette overlay to ensure bottom-left text readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent z-10" />
-      </div>
-
-      {/* 2. Content Layer (Left Aligned, wide container) */}
-      <div className="relative z-20 max-w-[95rem] mx-auto h-full px-6 md:px-10 flex items-center justify-start">
-        
-        {/* AnimatePresence allows components to animate out when they are removed from the React tree */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentSlide.id}
-            variants={textContainerVariants}
-            initial="hidden"
-            animate="visible"
-            exit="hidden"
-            className="flex flex-col gap-5 max-w-4xl left-align"
-          >
-            {/* Label - Modern Fintech Pulse Badge */}
-            <motion.div 
-              variants={textItemVariants}
-              className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md shadow-[0_0_20px_-5px_rgba(0,71,135,0.4)] w-55 justify-center"
+        {/* Left Content */}
+        <div className="lg:col-span-6 space-y-10">
+          
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#004787]/10 text-[#004787] text-xs font-bold tracking-widest uppercase mb-4 w-fit border border-[#004787]/10">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FDC400] animate-pulse"></span>
+            Institutional Excellence
+          </div>
+          
+          <div className="relative overflow-hidden min-h-[400px]">
+            <div 
+              className="flex transition-transform duration-1000 ease-in-out"
+              style={{ transform: `translateX(-${currentSlide * 100}%)` }}
             >
-              {/* Pulsing Real-time Dot */}
-              <span className="relative flex h-2 w-2">
-                <span 
-                  className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
-                  style={{ backgroundColor: primaryBlue }}
-                ></span>
-                <span 
-                  className="relative inline-flex rounded-full h-2 w-2"
-                  style={{ backgroundColor: primaryBlue }}
-                ></span>
-              </span>
-              
-              {/* Crisp, widely-tracked text */}
-              <span className="text-[11px] font-bold tracking-[0.25em] uppercase text-zinc-200 mt-[1px]">
-                {currentSlide.label}
-              </span>
-            </motion.div>
+              {slides.map((slide, index) => (
+                <div key={index} className="min-w-full">
+                  <h1 className="text-5xl lg:text-7xl font-bold text-[#004787] leading-[1.1] -tracking-[0.02em] mb-6">
+                    {slide.mainTitle}
+                  </h1>
+                  <p className="text-lg md:text-xl text-gray-600 max-w-xl leading-relaxed mb-8">
+                    {slide.description}
+                  </p>
+                  
+                  <div className="flex flex-wrap items-center gap-6 pt-4">
+                    <button className="bg-[#FDC400] text-[#004787] px-8 py-4 rounded-xl font-bold text-lg shadow-lg shadow-[#FDC400]/20 hover:scale-[1.02] hover:shadow-xl hover:shadow-[#FDC400]/30 transition-all duration-300">
+                      Start Your Legacy
+                    </button>
+                    <button className="group flex items-center gap-2 text-[#004787] font-bold text-lg hover:gap-4 transition-all duration-300">
+                      View Portfolios
+                      <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
 
-            {/* Title - Large, bold typography */}
-            <motion.h1 
-              variants={textItemVariants}
-              className="text-5xl md:text-7xl font-bold tracking-tighter leading-[0.95] text-white"
-            >
-              {currentSlide.title}
-            </motion.h1>
-
-            {/* Description - readable size, grayed for hierarchy */}
-            <motion.p 
-              variants={textItemVariants}
-              className="text-lg md:text-xl text-zinc-300 leading-relaxed max-w-2xl mt-2"
-            >
-              {currentSlide.description}
-            </motion.p>
-
-            {/* CTA Buttons */}
-            <motion.div 
-              variants={textItemVariants}
-              className="flex flex-wrap gap-4 mt-6"
-            >
-              <button 
-                className="px-8 py-4 text-base font-bold text-white rounded-full hover:scale-105 transition-all duration-300 shadow-lg"
-                style={{ backgroundColor: primaryBlue, boxShadow: `0 10px 30px -5px ${primaryBlue}40` }}
-              >
-                {currentSlide.ctaPrimary}
-              </button>
-              <button 
-                className="px-8 py-4 text-base font-bold text-white bg-white/5 border border-white/10 rounded-full hover:bg-white/10 hover:scale-105 transition-all duration-300 backdrop-blur-sm"
-              >
-                {currentSlide.ctaSecondary}
-              </button>
-            </motion.div>
-          </motion.div>
-        </AnimatePresence>
-      </div>
-
-      {/* 3. Navigation Controls (Premium Glassmorphism) */}
-      <div className="absolute bottom-10 right-10 z-30 flex items-center gap-4">
-        {/* Arrow Controls */}
-        <div className="flex gap-2 bg-white/5 border border-white/10 backdrop-blur-xl rounded-full p-1.5 shadow-2xl">
-          <button 
-            onClick={prevSlide}
-            className="p-3 rounded-full text-zinc-400 hover:bg-white/10 hover:text-white transition-colors"
-            aria-label="Previous slide"
-          >
-            <ChevronLeft className="w-6 h-6" />
-          </button>
-          <button 
-            onClick={nextSlide}
-            className="p-3 rounded-full text-zinc-400 hover:bg-white/10 hover:text-white transition-colors"
-            aria-label="Next slide"
-          >
-            <ChevronRight className="w-6 h-6" />
-          </button>
+          {/* Fixed the empty grid by adding placeholder metrics */}
+          <div className="pt-12 grid gap-8 border-t border-gray-200 grid-cols-2 mt-8">
+            <div>
+              <div className="text-3xl font-bold text-[#004787]">$2.4B+</div>
+              <div className="text-xs uppercase tracking-widest text-gray-500 mt-1">Assets Managed</div>
+            </div>
+            <div>
+              <div className="text-3xl font-bold text-[#004787]">150+</div>
+              <div className="text-xs uppercase tracking-widest text-gray-500 mt-1">Global Institutions</div>
+            </div>
+          </div>
         </div>
 
-        {/* Pagination Dots */}
-        <div className="flex gap-2.5 px-1">
-          {slides.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => {
-                setDirection(index > currentIndex ? 1 : -1);
-                setCurrentIndex(index);
-              }}
-              className="relative w-12 h-1.5 group"
-              aria-label={`Go to slide ${index + 1}`}
+        {/* Right Carousel Content */}
+        <div className="lg:col-span-6 relative">
+          <div className="aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-2xl shadow-[#004787]/10 relative bg-gray-100 border border-white/50">
+            <div 
+              className="flex h-full transition-transform duration-1000 ease-in-out"
+              style={{ transform: `translateX(-${currentSlide * 100}%)` }}
             >
-              {/* Background of dot */}
-              <div className="absolute inset-0 rounded-full bg-zinc-600 transition-colors group-hover:bg-zinc-500" />
-              {/* Active visual filler */}
-              {index === currentIndex && (
-                <motion.div 
-                  layoutId="activeHeroDot"
-                  className="absolute inset-0 rounded-full z-10"
-                  style={{ backgroundColor: primaryBlue }}
-                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                />
-              )}
-            </button>
-          ))}
+              {slides.map((slide, index) => (
+                <div key={index} className="min-w-full h-full relative">
+                  <img
+                    alt={slide.title}
+                    className="absolute inset-0 w-full h-full object-cover"
+                    src={slide.image}
+                  />
+                  
+                  {/* Overlay Glass Card */}
+                  <div className="absolute bottom-8 left-8 right-8 bg-white/70 backdrop-blur-xl p-6 rounded-2xl border border-white/40 shadow-lg">
+                    <div className="flex justify-between items-start mb-4">
+                      <div>
+                        <h3 className="text-xl font-bold text-[#004787]">{slide.title}</h3>
+                        <p className="text-sm text-gray-600 font-medium">{slide.subtitle}</p>
+                      </div>
+                      <div className="bg-[#FDC400]/20 p-2 rounded-lg border border-[#FDC400]/30">
+                        <span className="material-symbols-outlined text-[#6C5200]">trending_up</span>
+                      </div>
+                    </div>
+                    
+                    {/* Fixed Progress Bar classes */}
+                    <div className="w-full bg-[#004787]/10 h-1.5 rounded-full overflow-hidden">
+                      <div
+                        className="bg-[#004787] h-full transition-all ease-linear duration-[4000ms]"
+                        style={{ width: currentSlide === index ? '100%' : '0%' }}
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            
+            {/* Carousel Indicators */}
+            <div className="absolute top-1/2 -translate-y-1/2 right-6 flex flex-col gap-3 z-20">
+              {slides.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentSlide(index)}
+                  className={`rounded-full transition-all duration-300 ${
+                    index === currentSlide
+                      ? 'w-3 h-3 bg-white shadow-md'
+                      : 'w-2 h-2 bg-white/50 hover:bg-white'
+                  }`}
+                  aria-label={`Go to slide ${index + 1}`}
+                ></button>
+              ))}
+            </div>
+          </div>
         </div>
+        
       </div>
     </section>
   );

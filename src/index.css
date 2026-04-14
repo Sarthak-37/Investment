@@ -1,37 +1,75 @@
-/* 1. External Font First */
+/* 1. External Fonts First */
 @import url("https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap");
 
-/* 2. Tailwind Second */
+/* 2. Tailwind Base */
 @import "tailwindcss";
 
-/* 3. Global Application */
+/* 3. Tailwind v4 Theme Configuration */
+@theme {
+  /* Overriding the default sans font makes Raleway apply globally automatically */
+  --font-sans: "Raleway", ui-sans-serif, system-ui, sans-serif;
+
+  /* Adding your additional custom fonts */
+  --font-playfair: "Playfair Display", serif;
+  --font-lato: "Lato", sans-serif;
+
+  /* Defining custom animations */
+  --animate-marquee: marquee var(--duration, 40s) linear infinite;
+  --animate-marquee-reverse: marquee-reverse var(--duration, 40s) linear
+    infinite;
+
+  /* Keyframes must be defined inside the @theme block in v4 */
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes marquee-reverse {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+}
+
+/* 4. Global Base Application */
 @layer base {
+  /* Hide scrollbar globally for html and body */
   html,
   body {
-    font-family: "Raleway", ui-sans-serif, system-ui, sans-serif;
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
   }
 
   html::-webkit-scrollbar,
   body::-webkit-scrollbar {
-    display: none;
-  }
-
-  * {
-    font-family: "Raleway", ui-sans-serif, system-ui, sans-serif;
-  }
-}
-
-/* index.css */
-
-@layer utilities {
-  .no-scrollbar::-webkit-scrollbar {
     display: none; /* Chrome, Safari, and Opera */
   }
 
-  .no-scrollbar {
-    -ms-overflow-style: none; /* IE and Edge */
-    scrollbar-width: none; /* Firefox */
+  /* Base settings for Material Symbols */
+  .material-symbols-outlined {
+    font-variation-settings:
+      "FILL" 0,
+      "wght" 400,
+      "GRAD" 0,
+      "opsz" 24;
+  }
+}
+
+/* 5. Custom Utilities */
+/* v4 introduces the @utility directive to build native-feeling utility classes */
+@utility no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+
+  &::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, and Opera */
   }
 }

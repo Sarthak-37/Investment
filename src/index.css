@@ -1,0 +1,37 @@
+/* 1. External Font First */
+@import url("https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+
+/* 2. Tailwind Second */
+@import "tailwindcss";
+
+/* 3. Global Application */
+@layer base {
+  html,
+  body {
+    font-family: "Raleway", ui-sans-serif, system-ui, sans-serif;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  * {
+    font-family: "Raleway", ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+/* index.css */
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, and Opera */
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+}
